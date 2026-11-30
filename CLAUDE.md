@@ -170,7 +170,9 @@ SacBase n'ouvre aucune route d'écriture. Code : `lib/sacbaseAuth.ts`,
 ### Comptes de vente et date de mise en vente
 
 - `lib/comptesVente.ts` est la **seule** source des libellés : `VINTED_PRO` =
-  « Fripandtrend », `VINTED_SECOND` = « Enorab18 », `VINTED_AXL` = « axl_cldr » (3e compte, 23/10/2026, sacs vintage). Le compte se choisit AVANT la
+  « Fripandtrend », `VINTED_SECOND` = « Enorab18 », `VINTED_AXL` = « axl_cldr » (3e compte, 23/10/2026, sacs vintage),
+  `VINTED_LUNA` = « Luna_Nth » et `VINTED_ZRAH` = « zrah_761 » (4e et 5e comptes, 30/11/2026 ; ids communs avec SacBase/FLIPO, qui
+  rejette tout le lot sur un id inconnu : déployer le consommateur AVANT de merger ici). Le compte se choisit AVANT la
   vente (colonne « Compte » du Stock, fiche de mise en vente) ; la comptabilisation
   garde le compte choisi, `VINTED_PRO` seulement s'il n'y en a aucun.
 - `Article.dateMiseEnVente` (29/09/2026) : posée par `lib/dateMiseEnVente.ts` au
