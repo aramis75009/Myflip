@@ -4,7 +4,12 @@ import type { FournisseurIA } from "@/lib/modelesIA";
 
 /** Compte sur lequel la vente a été encaissée. */
 export type CompteVente =
-  "VINTED_PRO" | "VINTED_SECOND" | "VINTED_AXL" | "VESTIAIRE_COLLECTIVE";
+  | "VINTED_PRO"
+  | "VINTED_SECOND"
+  | "VINTED_AXL"
+  | "VINTED_LUNA"
+  | "VINTED_ZRAH"
+  | "VESTIAIRE_COLLECTIVE";
 
 export type ArticleDTO = {
   id: string;

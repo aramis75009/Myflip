@@ -11,6 +11,8 @@ export const COMPTES_VENTE: ReadonlyArray<{ id: CompteVente; label: string }> = 
   { id: "VINTED_PRO", label: "Fripandtrend" },
   { id: "VINTED_SECOND", label: "Enorab18" },
   { id: "VINTED_AXL", label: "axl_cldr" },
+  { id: "VINTED_LUNA", label: "Luna_Nth" },
+  { id: "VINTED_ZRAH", label: "zrah_761" },
   { id: "VESTIAIRE_COLLECTIVE", label: "Vestiaire Collective" },
 ];
 

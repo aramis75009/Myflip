@@ -65,6 +65,8 @@ describe("reponseSacbase", () => {
       { id: "VINTED_PRO", label: "Fripandtrend" },
       { id: "VINTED_SECOND", label: "Enorab18" },
       { id: "VINTED_AXL", label: "axl_cldr" },
+      { id: "VINTED_LUNA", label: "Luna_Nth" },
+      { id: "VINTED_ZRAH", label: "zrah_761" },
       { id: "VESTIAIRE_COLLECTIVE", label: "Vestiaire Collective" },
     ]);
   });
@@ -76,6 +78,31 @@ describe("reponseSacbase", () => {
       expect(Object.keys(a).sort()).toEqual(["compte", "dateMiseEnVente", "dateVente", "prixVente", "sku", "statut"]);
     expect(r.articles[1]).toEqual({ sku: "SDN2", statut: "Vendu", compte: "VINTED_SECOND", prixVente: 45, dateVente: "2026-09-27", dateMiseEnVente: "2026-09-20" });
     expect(r.articles[0]).toEqual({ sku: "SDN1", statut: "En livraison", compte: null, prixVente: null, dateVente: null, dateMiseEnVente: null });
+  });
+});
+
+describe("reponseSacbase — comptes Luna_Nth et zrah_761", () => {
+  const ligne = { sku: "SDN7", statut: "En vente", prixVente: null, dateVente: null, dateMiseEnVente: null };
+
+  it("un article sur Luna_Nth sort avec l'id VINTED_LUNA", () => {
+    const r = reponseSacbase([{ ...ligne, compteVente: "VINTED_LUNA" as const }]);
+    expect(r.articles).toEqual([{ sku: "SDN7", statut: "En vente", compte: "VINTED_LUNA", prixVente: null, dateVente: null, dateMiseEnVente: null }]);
+    expect(r.ecartes).toEqual([]);
+  });
+  it("un compte sans article reste dans `comptes` (zrah_761, aucun sac)", () => {
+    const r = reponseSacbase([{ ...ligne, compteVente: "VINTED_LUNA" as const }]);
+    expect(r.comptes).toContainEqual({ id: "VINTED_ZRAH", label: "zrah_761" });
+    expect(r.articles.some((a) => a.compte === "VINTED_ZRAH")).toBe(false);
+  });
+  it("aucun article du tout : les 6 comptes sortent quand même", () => {
+    expect(reponseSacbase([]).comptes.map((c) => c.id)).toEqual([
+      "VINTED_PRO",
+      "VINTED_SECOND",
+      "VINTED_AXL",
+      "VINTED_LUNA",
+      "VINTED_ZRAH",
+      "VESTIAIRE_COLLECTIVE",
+    ]);
   });
 });
 
